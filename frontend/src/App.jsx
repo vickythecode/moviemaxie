@@ -12,6 +12,7 @@ import RegisterPage from './pages/RegisterPage';
 import AdminDashboard from './pages/AdminDashboard';
 import AddMoviePage from './pages/AddMoviePage';
 import EditMoviePage from './pages/EditMoviePage';
+import Unauthorized from './pages/Unauthorized';
 
 export default function App() {
   return (
@@ -27,12 +28,17 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 
+        {/* 🔐 Admin protected routes */}
         <Route element={<ProtectedRoute requireAdmin />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/add" element={<AddMoviePage />} />
           <Route path="/admin/edit/:id" element={<EditMoviePage />} />
         </Route>
 
+        {/* 🚫 Unauthorized */}
+        <Route path="/unauthorized" element={<Unauthorized />} />
+
+        {/* 404 fallback */}
         <Route path="*" element={<HomePage />} />
       </Routes>
     </BrowserRouter>
