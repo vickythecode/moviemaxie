@@ -1,57 +1,103 @@
-# MERN Movie Application (RBAC)
+MERN Movie Application (RBAC)
 
-This project follows the assignment requirements:
-- React (Material UI) frontend
-- Node/Express backend
-- MongoDB database
-- JWT authentication + Role Based Access Control (admin only create/update/delete)
-- Lazy insertion of IMDb Top 250 via a **MongoDB-based distributed job queue** (no Redis / no Docker)
+A MERN Stack Movie Application built as per the assignment requirements with JWT authentication, Role-Based Access Control, and IMDb Top 250 movies using lazy insertion.
 
-## Folder structure
-- `backend/` (Express + MongoDB + worker)
-- `frontend/` (React + MUI)
+Tech Stack
 
-## 1) Backend setup
+Frontend: React.js, Material UI
 
-### Install
-```bash
+Backend: Node.js, Express.js
+
+Database: MongoDB
+
+Authentication: JWT
+
+Authorization: Role-Based Access Control (Admin/User)
+
+Queue: MongoDB-based background worker 
+
+Features
+User
+
+View movie list
+
+Search movies by title or description
+
+Sort movies by:
+
+Rating
+
+Title
+
+Release Date
+
+Duration
+
+Pagination
+
+Movie details page
+
+Admin
+
+Login with admin role
+
+Add new movies
+
+Edit existing movies
+
+Delete movies
+
+Search movies in admin dashboard
+
+Trigger IMDb Top 250 bootstrap
+
+Authentication & RBAC
+
+JWT-based login and register
+
+Protected admin routes (frontend & backend)
+
+Only admins can create, update, or delete movies
+
+Lazy IMDb Data Insertion
+
+IMDb Top 250 movies are inserted only when required
+
+Background worker processes movie insertion
+
+MongoDB used for job tracking 
+
+Project Structure
+backend/   → Express API, MongoDB, worker
+frontend/  → React + Material UI
+
+Backend Setup
 cd backend
 cp .env.example .env
-npm i
-```
-
-### Start API
-```bash
+npm install
 npm run dev
-```
 
-API: http://localhost:5000/api/health
 
-### Start Worker (required for IMDb bootstrap)
-Open another terminal:
-```bash
-cd backend
+Backend API:
+
+http://localhost:5000/api
+
+Start Worker (required for IMDb data)
 npm run worker
-```
 
-### Create an Admin
-```bash
-cd backend
+Create Admin User
 npm run seed:admin
-```
 
-Admin credentials come from `backend/.env`.
 
-## 2) Frontend setup
-```bash
+(Admin credentials are read from .env)
+
+Frontend Setup
 cd frontend
 cp .env.example .env
-npm i
+npm install
 npm run dev
-```
 
-Frontend: http://localhost:5173
 
-## Notes
-- When the database is empty, `GET /api/movies` enqueues a bootstrap job and returns HTTP 202 with bootstrap status.
-- Run the worker to process the bootstrap job and insert movies into MongoDB.
+Frontend:
+
+http://localhost:5173
